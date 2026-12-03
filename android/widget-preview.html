@@ -47,74 +47,54 @@
         overflow: hidden;
         background: linear-gradient(180deg, #fbfcfe, #eef3f7);
         box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+        display: flex;
+        flex-direction: column;
+        height: 156px;
       }
       .header {
         background: linear-gradient(180deg, #1a5366, #123d4c);
         text-align: center;
-        padding: 12px 10px 11px;
+        padding: 5px 4px;
+        flex-shrink: 0;
       }
       .header .sol {
         margin: 0;
         color: #e8f4fa;
-        font-size: 1.15rem;
+        font-size: 0.68rem;
         font-weight: 800;
-        letter-spacing: 0.14em;
+        letter-spacing: 0.1em;
+        line-height: 1.1;
       }
       .header .hal {
-        margin: 4px 0 0;
+        margin: 1px 0 0;
         color: #a8d4e6;
-        font-size: 0.85rem;
+        font-size: 0.5rem;
         font-weight: 700;
-        letter-spacing: 0.2em;
+        letter-spacing: 0.14em;
+        line-height: 1.1;
       }
       .body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
         text-align: center;
-        padding: 10px 12px 16px;
+        padding: 2px 4px;
         color: #1a2330;
       }
       .num {
         margin: 0;
-        font-size: 4.4rem;
+        font-size: 3.4rem;
         font-weight: 800;
-        line-height: 1;
+        line-height: 0.95;
       }
       .label {
-        margin: 4px 0 0;
-        font-size: 0.72rem;
-        letter-spacing: 0.28em;
+        margin: 2px 0 0;
+        font-size: 0.55rem;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
         color: #64748b;
-        font-weight: 700;
-      }
-      .sun {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        margin-top: 14px;
-      }
-      .sun span {
-        display: block;
-      }
-      .sun .k {
-        font-size: 0.62rem;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: #64748b;
-        font-weight: 700;
-      }
-      .sun .v {
-        margin-top: 2px;
-        font-size: 1rem;
-        font-weight: 800;
-      }
-      .loc {
-        margin: 6px 0 0;
-        font-size: 0.68rem;
-        color: #64748b;
-      }
-      .date {
-        margin: 12px 0 0;
-        font-size: 0.72rem;
-        color: #8a6a3a;
         font-weight: 700;
       }
     </style>
@@ -124,16 +104,16 @@
       <div class="phone">
         <h1>Android home-screen widget</h1>
         <p class="note">
-          Default 2×2 tile — days left updates without opening the app. Resize larger for sunrise/sunset.
+          Default 2×2 tile — branding + days left. Resize larger for sunrise/sunset.
         </p>
         <article class="widget" aria-label="Solstice Hallelujah widget" style="max-width: 156px; margin: 0 auto;">
-          <header class="header" style="padding: 8px 6px;">
-            <p class="sol" style="font-size: 0.72rem;">SOLSTICE</p>
-            <p class="hal" style="font-size: 0.55rem;">HALLELUJAH</p>
+          <header class="header">
+            <p class="sol">SOLSTICE</p>
+            <p class="hal">HALLELUJAH</p>
           </header>
-          <div class="body" style="padding: 6px 8px 10px;">
-            <p class="num" style="font-size: 2.6rem;">18</p>
-            <p class="label" style="font-size: 0.55rem;">Days left</p>
+          <div class="body">
+            <p class="num">18</p>
+            <p class="label">Days left</p>
           </div>
         </article>
       </div>

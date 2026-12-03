@@ -8,8 +8,6 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
-import java.text.SimpleDateFormat
-import java.util.Locale
 import kotlin.math.roundToInt
 
 object WidgetUpdater {
@@ -38,7 +36,6 @@ object WidgetUpdater {
 
     fun buildViews(context: Context, options: Bundle? = null): RemoteViews {
         val days = SolsticeMath.daysUntilSolstice()
-        val solstice = SolsticeMath.nextWinterSolstice()
         val sun = PescaderoSun.timesFor()
 
         val daysLabel = when {
@@ -46,9 +43,6 @@ object WidgetUpdater {
             days == 1 -> context.getString(R.string.day_left)
             else -> context.getString(R.string.days_left)
         }
-
-        val dateFmt = SimpleDateFormat("EEEE, MMMM d, yyyy", Locale.getDefault())
-        val solsticeLabel = dateFmt.format(solstice.time)
 
         val sunrise = sun.sunriseMs?.let(PescaderoSun::formatTime) ?: "—"
         val sunset = sun.sunsetMs?.let(PescaderoSun::formatTime) ?: "—"
@@ -58,13 +52,11 @@ object WidgetUpdater {
         views.setTextViewText(R.id.days_label, daysLabel)
         views.setTextViewText(R.id.sunrise_time, sunrise)
         views.setTextViewText(R.id.sunset_time, sunset)
-        views.setTextViewText(R.id.solstice_date, solsticeLabel)
 
         val showExtra = shouldShowExtra(options)
         val extraVisibility = if (showExtra) View.VISIBLE else View.GONE
         views.setViewVisibility(R.id.sun_row, extraVisibility)
         views.setViewVisibility(R.id.location_label, extraVisibility)
-        views.setViewVisibility(R.id.solstice_date, extraVisibility)
 
         val open = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
@@ -80,7 +72,7 @@ object WidgetUpdater {
     }
 
     /**
-     * Extra sun/date lines fit when the tile is larger than the default 2x2.
+     * Extra sun lines fit when the tile is larger than the default 2x2.
      * Cell estimate: n ≈ (dp + 30) / 70.
      */
     private fun shouldShowExtra(options: Bundle?): Boolean {

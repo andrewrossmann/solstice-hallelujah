@@ -7,8 +7,6 @@ import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import java.text.SimpleDateFormat
-import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -41,9 +39,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun bindCountdown() {
         val days = SolsticeMath.daysUntilSolstice()
-        val solstice = SolsticeMath.nextWinterSolstice()
         val sun = PescaderoSun.timesFor()
-        val dateFmt = SimpleDateFormat("EEEE, MMMM d, yyyy", Locale.getDefault())
 
         findViewById<TextView>(R.id.days_number).text = days.toString()
         findViewById<TextView>(R.id.days_label).text = when {
@@ -55,10 +51,8 @@ class MainActivity : AppCompatActivity() {
             sun.sunriseMs?.let(PescaderoSun::formatTime) ?: "—"
         findViewById<TextView>(R.id.sunset_time).text =
             sun.sunsetMs?.let(PescaderoSun::formatTime) ?: "—"
-        findViewById<TextView>(R.id.solstice_date).text = dateFmt.format(solstice.time)
-        // In-app preview always shows the extra rows (home-screen 2x2 hides them).
+        // In-app preview shows sun times; home-screen 2x2 hides them until resized.
         findViewById<View>(R.id.sun_row).visibility = View.VISIBLE
         findViewById<View>(R.id.location_label).visibility = View.VISIBLE
-        findViewById<View>(R.id.solstice_date).visibility = View.VISIBLE
     }
 }

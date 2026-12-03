@@ -13,31 +13,33 @@
         android:background="@drawable/widget_header"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingTop="6dp"
-        android:paddingBottom="6dp"
-        android:paddingStart="6dp"
-        android:paddingEnd="6dp">
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
 
         <TextView
             android:id="@+id/brand_solstice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:letterSpacing="0.1"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.08"
             android:text="@string/brand_solstice"
             android:textAllCaps="true"
             android:textColor="@color/frost"
-            android:textSize="12sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/brand_hallelujah"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:letterSpacing="0.14"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.12"
             android:text="@string/brand_hallelujah"
             android:textAllCaps="true"
             android:textColor="@color/ice"
-            android:textSize="9sp"
+            android:textSize="8sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -45,12 +47,12 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:gravity="center_horizontal"
+        android:gravity="center"
         android:orientation="vertical"
-        android:paddingTop="4dp"
-        android:paddingBottom="6dp"
-        android:paddingStart="6dp"
-        android:paddingEnd="6dp">
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
 
         <TextView
             android:id="@+id/days_number"
@@ -59,14 +61,15 @@
             android:includeFontPadding="false"
             android:text="18"
             android:textColor="@color/calendar_ink"
-            android:textSize="42sp"
+            android:textSize="56sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/days_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:letterSpacing="0.2"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.16"
             android:text="@string/days_left"
             android:textAllCaps="true"
             android:textColor="@color/muted"
@@ -78,7 +81,7 @@
             android:id="@+id/sun_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="4dp"
             android:gravity="center"
             android:orientation="horizontal"
             android:visibility="gone"
@@ -94,17 +97,19 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:letterSpacing="0.12"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.1"
                     android:text="@string/sunrise"
                     android:textAllCaps="true"
                     android:textColor="@color/muted"
-                    android:textSize="8sp"
+                    android:textSize="7sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/sunrise_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
                     android:text="7:06 AM"
                     android:textColor="@color/calendar_ink"
                     android:textSize="11sp"
@@ -121,17 +126,19 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:letterSpacing="0.12"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.1"
                     android:text="@string/sunset"
                     android:textAllCaps="true"
                     android:textColor="@color/muted"
-                    android:textSize="8sp"
+                    android:textSize="7sp"
                     android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/sunset_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
                     android:text="4:51 PM"
                     android:textColor="@color/calendar_ink"
                     android:textSize="11sp"
@@ -143,21 +150,11 @@
             android:id="@+id/location_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:includeFontPadding="false"
+            android:layout_marginTop="1dp"
             android:text="@string/pescadero"
             android:textColor="@color/muted"
-            android:textSize="8sp"
-            android:visibility="gone" />
-
-        <TextView
-            android:id="@+id/solstice_date"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:gravity="center"
-            android:textColor="@color/gold"
-            android:textSize="8sp"
-            android:textStyle="bold"
+            android:textSize="7sp"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>
