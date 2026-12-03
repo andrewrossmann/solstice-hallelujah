@@ -116,13 +116,6 @@ export function CalendarCountdown() {
             Pescadero, CA
           </p>
 
-          <a
-            href="https://github.com/andrewrossmann/solstice-hallelujah/releases/download/v1.0.0/solstice-hallelujah-widget-debug.apk"
-            className="mt-4 text-center text-[0.72rem] font-semibold tracking-[0.1em] text-[var(--header)] underline decoration-[rgba(26,83,102,0.35)] underline-offset-4 transition-colors hover:text-[var(--header-deep)]"
-          >
-            Install Android widget
-          </a>
-
           <div
             className="my-5 h-px w-16"
             style={{
