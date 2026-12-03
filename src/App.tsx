@@ -1,0 +1,39 @@
+import { CalendarCountdown } from './components/CalendarCountdown'
+import { Snow } from './components/Snow'
+
+export default function App() {
+  return (
+    <main className="relative flex min-h-full items-center justify-center overflow-hidden px-4 py-10">
+      <div
+        className="absolute inset-0"
+        style={{
+          background: `
+            radial-gradient(ellipse 90% 60% at 50% -10%, rgba(110, 201, 184, 0.22), transparent 55%),
+            radial-gradient(ellipse 70% 50% at 80% 80%, rgba(80, 130, 170, 0.18), transparent 50%),
+            radial-gradient(ellipse 60% 40% at 15% 70%, rgba(40, 70, 100, 0.35), transparent 45%),
+            linear-gradient(180deg, #071018 0%, #0d1f2d 48%, #0a1620 100%)
+          `,
+        }}
+        aria-hidden
+      />
+
+      <div
+        className="aurora-breathe pointer-events-none absolute left-1/2 top-[12%] h-48 w-[min(90vw,28rem)] -translate-x-1/2 rounded-full blur-3xl"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(168,212,230,0.35) 0%, rgba(110,201,184,0.15) 45%, transparent 70%)',
+        }}
+        aria-hidden
+      />
+
+      <Snow />
+
+      <div className="relative z-10 flex flex-col items-center gap-8">
+        <CalendarCountdown />
+        <p className="max-w-[18rem] text-center text-[0.8rem] font-medium leading-relaxed tracking-wide text-[var(--ice)]/55">
+          Solstice Hallelujah — days to the solstice, plus today’s sunrise and sunset in Pescadero.
+        </p>
+      </div>
+    </main>
+  )
+}

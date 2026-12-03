@@ -1,0 +1,16 @@
+/.gradle/
+/.kotlin/
+/build/
+/local.properties
+/.idea/
+*.iml
+/captures/
+.DS_Store
+app/build/
+*.aab
+*.ap_
+*.dex
+# Keep android/dist/*.apk for sideload; ignore other build outputs
+/app/build/
+!/dist/
+!/dist/*.apk

@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+
+:root {
+  --night-deep: #071018;
+  --night-mid: #0d1f2d;
+  --ice: #a8d4e6;
+  --frost: #e8f4fa;
+  --aurora: #6ec9b8;
+  --gold: #d4b483;
+  --calendar-ink: #1a2330;
+  --header: #1a5366;
+  --header-deep: #123d4c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background: var(--night-deep);
+  color: var(--frost);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.02em;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(110vh) translateX(20px);
+    opacity: 0;
+  }
+}
+
+@keyframes float-tile {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes reveal-number {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -5%;
+  border-radius: 50%;
+  background: white;
+  pointer-events: none;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.calendar-float {
+  animation: float-tile 7s ease-in-out infinite;
+}
+
+.aurora-breathe {
+  animation: breathe 9s ease-in-out infinite;
+}
+
+.number-reveal {
+  animation: reveal-number 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

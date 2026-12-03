@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Solstice Hallelujah</string>
+    <string name="widget_name">Solstice Hallelujah</string>
+    <string name="widget_description">Days left until the winter solstice, with Pescadero sunrise and sunset.</string>
+    <string name="brand_solstice">Solstice</string>
+    <string name="brand_hallelujah">Hallelujah</string>
+    <string name="days_left">Days left</string>
+    <string name="day_left">Day left</string>
+    <string name="solstice_day">Solstice day</string>
+    <string name="sunrise">Sunrise</string>
+    <string name="sunset">Sunset</string>
+    <string name="pescadero">Pescadero, CA</string>
+    <string name="install_hint">Add the home-screen widget to see the countdown without opening the app.</string>
+    <string name="widget_howto">Long-press your home screen → Widgets → Solstice Hallelujah. The tile refreshes on its own (about every 12 hours, and when the system asks).</string>
+    <string name="refresh_widget">Refresh home-screen widget</string>
+    <string name="open_full_web">Open full web countdown</string>
+    <string name="web_app_url">https://andrewrossmann.github.io/solstice-hallelujah/</string>
+</resources>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Solstice Hallelujah">
+  <defs>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a5366"/>
+      <stop offset="100%" stop-color="#123d4c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#f4f7fa"/>
+  <path d="M0 14C0 6.268 6.268 0 14 0h36c7.732 0 14 6.268 14 14v12H0V14z" fill="url(#h)"/>
+  <text x="32" y="10" text-anchor="middle" fill="#e8f4fa" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" letter-spacing="0.8">SOLSTICE</text>
+  <text x="32" y="19" text-anchor="middle" fill="#a8d4e6" font-family="Arial,sans-serif" font-size="5" font-weight="700" letter-spacing="1">HALLELUJAH</text>
+  <text x="32" y="48" text-anchor="middle" fill="#1a2330" font-family="Arial Black,Arial,sans-serif" font-size="24" font-weight="700">18</text>
+</svg>

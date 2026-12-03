@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="night_deep">#071018</color>
+    <color name="header">#1A5366</color>
+    <color name="header_deep">#123D4C</color>
+    <color name="frost">#E8F4FA</color>
+    <color name="ice">#A8D4E6</color>
+    <color name="calendar_ink">#1A2330</color>
+    <color name="calendar_body">#FBFCFE</color>
+    <color name="muted">#64748B</color>
+    <color name="gold">#8A6A3A</color>
+</resources>
