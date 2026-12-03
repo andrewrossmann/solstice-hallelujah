@@ -3,11 +3,15 @@ package com.solsticehallelujah.widget
 import java.util.Calendar
 import java.util.TimeZone
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.asin
+import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.floor
+import kotlin.math.round
 import kotlin.math.sin
+import kotlin.math.sqrt
 import kotlin.math.tan
 
 object SolsticeMath {
@@ -46,7 +50,10 @@ object SolsticeMath {
         }
 }
 
-/** Approximate sunrise / sunset for a lat/lng using a NOAA-style solar calculation. */
+/**
+ * Pescadero sunrise/sunset using the same SunCalc 2.x civil-day algorithm as the web app
+ * (America/Los_Angeles calendar day + suncalc getTimes with utcOffset).
+ */
 object PescaderoSun {
     val LAT = 37.2552
     val LNG = -122.3839
@@ -55,13 +62,9 @@ object PescaderoSun {
     data class Times(val sunriseMs: Long?, val sunsetMs: Long?)
 
     fun timesFor(day: Calendar = Calendar.getInstance()): Times {
-        val local = (day.clone() as Calendar).apply { timeZone = ZONE }
-        val year = local.get(Calendar.YEAR)
-        val month = local.get(Calendar.MONTH) + 1
-        val dayOfMonth = local.get(Calendar.DAY_OF_MONTH)
-
-        val sunrise = solarEvent(year, month, dayOfMonth, rising = true) ?: return Times(null, null)
-        val sunset = solarEvent(year, month, dayOfMonth, rising = false)
+        val ms = day.timeInMillis
+        val offsetMinutes = ZONE.getOffset(ms) / 60_000
+        val (sunrise, sunset) = SunCalcCompat.getTimes(ms, LAT, LNG, height = 0.0, utcOffsetMinutes = offsetMinutes)
         return Times(sunrise, sunset)
     }
 
@@ -76,65 +79,206 @@ object PescaderoSun {
         }
         return "%d:%02d %s".format(hour12, minute, amPm)
     }
+}
 
-    private fun solarEvent(year: Int, month: Int, day: Int, rising: Boolean): Long? {
-        // Day of year
-        val n1 = floor(275.0 * month / 9.0)
-        val n2 = floor((month + 9.0) / 12.0)
-        val n3 = 1 + floor((year - 4.0 * floor(year / 4.0) + 2.0) / 3.0)
-        val n = n1 - (n2 * n3) + day - 30.0
+/**
+ * Kotlin port of suncalc@2.1.4 getTimes (sunrise/sunset only), including civil-day utcOffset.
+ * Keep in lockstep with the web `suncalc` dependency so widget and page show the same clock times.
+ */
+internal object SunCalcCompat {
+    private const val RAD = PI / 180.0
+    private const val DAY_MS = 86_400_000.0
+    private const val J1970 = 2_440_588.0
+    private const val J2000 = 2_451_545.0
+    private const val J0 = 9e-4
+    private const val SUNRISE_ANGLE = -0.833
 
-        val lngHour = LNG / 15.0
-        val t = if (rising) n + ((6.0 - lngHour) / 24.0) else n + ((18.0 - lngHour) / 24.0)
-
-        val m = (0.9856 * t) - 3.289
-        var l = m + (1.916 * sin(rad(m))) + (0.020 * sin(rad(2 * m))) + 282.634
-        l = normalizeDegrees(l)
-
-        var ra = deg(kotlin.math.atan(0.91764 * tan(rad(l))))
-        ra = normalizeDegrees(ra)
-        val lQuadrant = floor(l / 90.0) * 90.0
-        val raQuadrant = floor(ra / 90.0) * 90.0
-        ra = (ra + (lQuadrant - raQuadrant)) / 15.0
-
-        val sinDec = 0.39782 * sin(rad(l))
-        val cosDec = cos(asin(sinDec))
-
-        val zenith = 90.833
-        val cosH = (cos(rad(zenith)) - (sinDec * sin(rad(LAT)))) / (cosDec * cos(rad(LAT)))
-        if (cosH > 1 || cosH < -1) return null
-
-        var h = if (rising) {
-            360.0 - deg(acos(cosH))
-        } else {
-            deg(acos(cosH))
+    fun getTimes(
+        dateMs: Long,
+        lat: Double,
+        lng: Double,
+        height: Double = 0.0,
+        utcOffsetMinutes: Int,
+    ): Pair<Long?, Long?> {
+        val lw = RAD * -lng
+        val phi = RAD * lat
+        val dh = observerAngle(height)
+        val dt = solarDayTransit(dateMs, lw, utcOffsetMinutes)
+        val dec = sunCoords(toDaysTT(dt)).dec
+        val sNoon = cos(phi - dec)
+        val sNadir1 = -cos(phi + sunCoords(toDaysTT(dt - 0.5)).dec)
+        val sNadir2 = -cos(phi + sunCoords(toDaysTT(dt + 0.5)).dec)
+        val start = toDays(civilMidnight(dateMs, utcOffsetMinutes))
+        val end = start + 1.0
+        val prev = start < dt - 0.5
+        val next = end > dt + 0.5
+        val dt2 = when {
+            prev -> solarTransit(dt - 1.0, lw)
+            next -> solarTransit(dt + 1.0, lw)
+            else -> dt
         }
-        h /= 15.0
+        val dec2 = if (dt2 == dt) dec else sunCoords(toDaysTT(dt2)).dec
+        val sNoon2 = cos(phi - dec2)
 
-        val localT = h + ra - (0.06571 * t) - 6.605
-        var ut = localT - lngHour
-        ut = ((ut % 24) + 24) % 24
-
-        val cal = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
-            clear()
-            set(Calendar.YEAR, year)
-            set(Calendar.MONTH, month - 1)
-            set(Calendar.DAY_OF_MONTH, day)
-            val hour = floor(ut).toInt()
-            val minute = floor((ut - hour) * 60.0).toInt()
-            val second = floor((((ut - hour) * 60.0) - minute) * 60.0).toInt()
-            set(Calendar.HOUR_OF_DAY, hour)
-            set(Calendar.MINUTE, minute)
-            set(Calendar.SECOND, second)
+        val h0 = (SUNRISE_ANGLE + dh) * RAD
+        var jrise = getSetJ(h0, dt - 0.5, dt, sNadir1, sNoon, dt, lw, phi, dec)
+        var jset = getSetJ(h0, dt, dt + 0.5, sNoon, sNadir2, dt, lw, phi, dec)
+        if (next && !(jrise >= start)) {
+            jrise = getSetJ(h0, dt + 0.5, dt2, sNadir2, sNoon2, dt2, lw, phi, dec2)
         }
-        return cal.timeInMillis
+        if (prev && !(jset < end)) {
+            jset = getSetJ(h0, dt2, dt - 0.5, sNoon2, sNadir1, dt2, lw, phi, dec2)
+        }
+
+        val sunrise = if (jrise >= start && jrise < end) fromJulian(jrise + J2000) else null
+        val sunset = if (jset >= start && jset < end) fromJulian(jset + J2000) else null
+        return sunrise to sunset
     }
 
-    private fun rad(d: Double) = d * PI / 180.0
-    private fun deg(r: Double) = r * 180.0 / PI
-    private fun normalizeDegrees(d: Double): Double {
-        var x = d % 360.0
-        if (x < 0) x += 360.0
-        return x
+    private fun fromJulian(j: Double): Long =
+        ((j + 0.5 - J1970) * DAY_MS).toLong()
+
+    private fun toDays(dateMs: Long): Double =
+        dateMs / DAY_MS - 0.5 + J1970 - J2000
+
+    private fun toDays(dateMs: Double): Double =
+        dateMs / DAY_MS - 0.5 + J1970 - J2000
+
+    private fun deltaT(d: Double): Double {
+        val y = 2000.0 + d / 365.2425
+        val t: Double
+        when {
+            y < 1920 -> {
+                t = y - 1900
+                return -2.79 + t * (1.494119 + t * (-0.0598939 + t * (0.0061966 - t * 0.000197)))
+            }
+            y < 1941 -> {
+                t = y - 1920
+                return 21.2 + t * (0.84493 + t * (-0.0761 + t * 0.0020936))
+            }
+            y < 1961 -> {
+                t = y - 1950
+                return 29.07 + t * (0.407 + t * (-1.0 / 233 + t / 2547))
+            }
+            y < 1986 -> {
+                t = y - 1975
+                return 45.45 + t * (1.067 + t * (-1.0 / 260 - t / 718))
+            }
+            y < 2005 -> {
+                t = y - 2000
+                return 63.86 + t * (
+                    0.3345 + t * (
+                        -0.060374 + t * (
+                            0.0017275 + t * (0.000651814 + t * 0.00002373599)
+                        )
+                    )
+                )
+            }
+            y < 2050 -> {
+                t = y - 2000
+                return 62.92 + t * (0.32217 + t * 0.005589)
+            }
+            else -> {
+                t = (y - 1820) / 100
+                return -20 + 32 * t * t - 0.5628 * (2150 - y)
+            }
+        }
+    }
+
+    private fun toDaysTT(d: Double): Double = d + deltaT(d) / 86400.0
+
+    private fun siderealTime(d: Double, lw: Double): Double =
+        RAD * (280.46061837 + 360.98564736629 * d) - lw
+
+    private data class SunCoords(val ra: Double, val dec: Double)
+
+    private fun sunCoords(d: Double): SunCoords {
+        val t = d / 36525.0
+        val L0 = RAD * (280.46646 + t * (36000.76983 + t * 0.0003032))
+        val M = RAD * (357.52911 + t * (35999.05029 - t * 0.0001537))
+        val sinM = sin(M)
+        val cosM = cos(M)
+        val C = RAD * (
+            (1.914602 - t * (0.004817 + t * 0.000014)) * sinM +
+                (0.019993 - 0.000101 * t) * 2 * sinM * cosM +
+                0.000289 * sinM * (3 - 4 * sinM * sinM)
+        )
+        val Om = RAD * (125.04 - 1934.136 * t)
+        val L = L0 + C - RAD * (0.00569 + 0.00478 * sin(Om))
+        val e = RAD * (23.439291 - t * (0.0130042 + t * (0.00000016 - t * 0.000000504))) +
+            RAD * 0.00256 * cos(Om)
+        return SunCoords(
+            ra = atan2(cos(e) * sin(L), cos(L)),
+            dec = asin(sin(e) * sin(L)),
+        )
+    }
+
+    private fun observerAngle(height: Double): Double =
+        -2.076 * sqrt(height) / 60.0
+
+    private fun wrapPi(a: Double): Double =
+        a - 2 * PI * round(a / (2 * PI))
+
+    private fun solarTransit(dtIn: Double, lw: Double): Double {
+        var dt = dtIn
+        repeat(3) {
+            val H = wrapPi(siderealTime(dt, lw) - sunCoords(toDaysTT(dt)).ra)
+            dt -= H / (2 * PI)
+        }
+        return dt
+    }
+
+    private fun getSetJ(
+        h0: Double,
+        aIn: Double,
+        bIn: Double,
+        sa: Double,
+        sb: Double,
+        dt: Double,
+        lw: Double,
+        phi: Double,
+        decT: Double,
+    ): Double {
+        val s0 = sin(h0)
+        val rising = sa < sb
+        if (!((sa - s0) * (sb - s0) <= 0)) return Double.NaN
+        val cosH0 = (s0 - sin(phi) * sin(decT)) / (cos(phi) * cos(decT))
+        val H0 = when {
+            cosH0 <= -1 -> PI
+            cosH0 >= 1 -> 0.0
+            else -> acos(cosH0)
+        }
+        var a = aIn
+        var b = bIn
+        var d = dt + (if (rising) -H0 else H0) / (2 * PI)
+        var dx = b - a
+        while (true) {
+            val c = sunCoords(toDaysTT(d))
+            val H = siderealTime(d, lw) - c.ra
+            val k = cos(phi) * cos(c.dec)
+            val f = sin(phi) * sin(c.dec) + k * cos(H) - s0
+            if ((f < 0) == rising) a = d else b = d
+            val step = f / (2 * PI * k * sin(H))
+            if (d + step > a && d + step < b && abs(step) <= abs(dx) / 2) {
+                dx = step
+                d += step
+                if (abs(step) < 1e-5) return d
+            } else {
+                dx = (b - a) / 2
+                d = a + dx
+                if (b - a < 1e-8) return d
+            }
+        }
+    }
+
+    private fun civilMidnight(dateMs: Long, utcOffsetMinutes: Int): Double {
+        val offMs = utcOffsetMinutes * 60_000.0
+        return floor((dateMs + offMs) / DAY_MS) * DAY_MS - offMs
+    }
+
+    private fun solarDayTransit(dateMs: Long, lw: Double, utcOffsetMinutes: Int): Double {
+        val anchor = civilMidnight(dateMs, utcOffsetMinutes) + DAY_MS / 2
+        val lon = J0 + lw / (2 * PI)
+        return solarTransit(round(toDays(anchor) - lon) + lon, lw)
     }
 }
