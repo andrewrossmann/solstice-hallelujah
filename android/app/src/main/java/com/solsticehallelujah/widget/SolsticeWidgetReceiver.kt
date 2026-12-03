@@ -3,6 +3,7 @@ package com.solsticehallelujah.widget
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
+import android.os.Bundle
 
 class SolsticeWidgetReceiver : AppWidgetProvider() {
     override fun onUpdate(
@@ -10,8 +11,20 @@ class SolsticeWidgetReceiver : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray,
     ) {
-        WidgetUpdater.updateAll(context)
+        WidgetUpdater.updateIds(context, appWidgetManager, appWidgetIds)
         WidgetRefreshScheduler.ensureScheduled(context)
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle?,
+    ) {
+        appWidgetManager.updateAppWidget(
+            appWidgetId,
+            WidgetUpdater.buildViews(context, newOptions),
+        )
     }
 
     override fun onEnabled(context: Context) {

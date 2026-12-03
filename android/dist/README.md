@@ -2,7 +2,9 @@
 
 **File:** `solstice-hallelujah-widget-debug.apk`  
 **Package:** `com.solsticehallelujah.widget`  
-**Build:** debug (fine for personal sideload)
+**Version:** 1.0.1 (versionCode 2)  
+**Build:** debug (fine for personal sideload)  
+**Default widget size:** 2×2 cells
 
 ## Sideload on Android
 

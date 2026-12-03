@@ -2,6 +2,8 @@
 
 Home-screen widget that shows **days left until the winter solstice** (and Pescadero, CA sunrise/sunset) so you can glance at it without opening an app.
 
+Default placement is a **2×2** launcher cell (≈110×110 dp / `targetCellWidth/Height=2`). Resize larger to reveal sunrise/sunset.
+
 The existing web app in the repo root stays as the full browser experience.
 
 ## Install the APK (sideload)
