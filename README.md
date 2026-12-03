@@ -8,7 +8,7 @@ A glanceable winter-solstice countdown that looks like a phone calendar icon. Op
 | --- | --- |
 | **Repository** | https://github.com/andrewrossmann/solstice-hallelujah |
 | **Live countdown (GitHub Pages)** | https://andrewrossmann.github.io/solstice-hallelujah/ |
-| **Android widget APK (Release)** | https://github.com/andrewrossmann/solstice-hallelujah/releases/download/v1.0.4/solstice-hallelujah-widget-release.apk |
+| **Android widget APK (Release)** | https://github.com/andrewrossmann/solstice-hallelujah/releases/download/v1.0.5/solstice-hallelujah-widget-release.apk |
 
 ## Run locally
 
@@ -42,7 +42,7 @@ The production `base` is `/solstice-hallelujah/` for GitHub Pages.
 
 For a countdown that updates on your home screen **without opening the app**, install the Android widget:
 
-See [`android/README.md`](android/README.md). Download the APK from the [latest Release](https://github.com/andrewrossmann/solstice-hallelujah/releases/tag/v1.0.4), or use the file in-repo at [`android/dist/solstice-hallelujah-widget-release.apk`](android/dist/solstice-hallelujah-widget-release.apk).
+See [`android/README.md`](android/README.md). Download the APK from the [latest Release](https://github.com/andrewrossmann/solstice-hallelujah/releases/tag/v1.0.5), or use the file in-repo at [`android/dist/solstice-hallelujah-widget-release.apk`](android/dist/solstice-hallelujah-widget-release.apk).
 
 1. Sideload the APK (allow unknown apps).
 2. Long-press home screen → **Widgets** → **Solstice Hallelujah**.

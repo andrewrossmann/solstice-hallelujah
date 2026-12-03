@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "tsx src/lib/solstice.test.ts"
+    "test": "tsx src/lib/solstice.test.ts && tsx src/lib/pescaderoSun.test.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
