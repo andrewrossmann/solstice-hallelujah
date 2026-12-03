@@ -8,6 +8,7 @@ import {
   formatSolsticeLabel,
   nextWinterSolstice,
 } from '../lib/solstice'
+import { SunriseIcon, SunsetIcon } from './SunIcons'
 
 function useSolsticeCountdown() {
   const [now, setNow] = useState(() => new Date())
@@ -95,16 +96,18 @@ export function CalendarCountdown() {
           </p>
 
           <div className="mt-4 grid w-full max-w-[16rem] grid-cols-2 gap-3">
-            <div className="text-center">
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-slate-400">
+            <div className="flex flex-col items-center text-center">
+              <SunriseIcon className="sun-mark sun-mark-rise h-10 w-10" />
+              <p className="mt-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-slate-400">
                 Sunrise
               </p>
               <p className="mt-1 font-display text-[1.55rem] leading-none tracking-wide text-[var(--calendar-ink)]">
                 {sunriseLabel}
               </p>
             </div>
-            <div className="text-center">
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-slate-400">
+            <div className="flex flex-col items-center text-center">
+              <SunsetIcon className="sun-mark sun-mark-set h-10 w-10" />
+              <p className="mt-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-slate-400">
                 Sunset
               </p>
               <p className="mt-1 font-display text-[1.55rem] leading-none tracking-wide text-[var(--calendar-ink)]">

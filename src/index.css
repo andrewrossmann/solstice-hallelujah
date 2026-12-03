@@ -109,3 +109,47 @@ body {
 .number-reveal {
   animation: reveal-number 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+@keyframes sun-rise-soft {
+  0%,
+  100% {
+    transform: translateY(1px);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@keyframes sun-set-soft {
+  0%,
+  100% {
+    transform: translateY(-1px);
+  }
+  50% {
+    transform: translateY(1.5px);
+  }
+}
+
+@keyframes sun-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sun-mark .sun-glow {
+  animation: sun-glow-pulse 5.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.sun-mark-rise {
+  animation: sun-rise-soft 6.5s ease-in-out infinite;
+}
+
+.sun-mark-set {
+  animation: sun-set-soft 6.5s ease-in-out infinite;
+  animation-delay: 0.6s;
+}

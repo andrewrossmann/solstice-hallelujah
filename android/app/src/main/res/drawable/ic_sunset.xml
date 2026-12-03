@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Compact sunset glyph: warmer disk settling behind a dusk horizon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Soft dusk wash -->
+    <path
+        android:fillColor="#338A6A3A"
+        android:pathData="M4,14a8,8 0,0 1,16 0z" />
+    <!-- Soft residual rays -->
+    <path
+        android:fillColor="#C49A62"
+        android:pathData="M12,3.5L12.55,5.6L11.45,5.6z" />
+    <path
+        android:fillColor="#C49A62"
+        android:pathData="M6.6,5.6L8.2,7.5L7.4,8.1L5.8,6.2z" />
+    <path
+        android:fillColor="#C49A62"
+        android:pathData="M17.4,5.6L18.2,6.2L16.6,8.1L15.8,7.5z" />
+    <!-- Sun disk settling -->
+    <path
+        android:fillColor="#C49A62"
+        android:pathData="M7.5,14a4.5,4.5 0,0 1,9 0z" />
+    <path
+        android:fillColor="#E0B57A"
+        android:pathData="M9.4,14a2.6,2.6 0,0 1,5.2 0z" />
+    <!-- Dusk horizon (deeper) -->
+    <path
+        android:fillColor="#123D4C"
+        android:pathData="M3,14.2h18v1.6H3z" />
+    <path
+        android:fillColor="#1A5366"
+        android:pathData="M3,15.5h18v0.6H3z" />
+</vector>

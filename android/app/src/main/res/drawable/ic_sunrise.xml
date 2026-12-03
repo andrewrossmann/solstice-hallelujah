@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Compact sunrise glyph: warm disk rising above a horizon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Soft dawn wash -->
+    <path
+        android:fillColor="#33D4B483"
+        android:pathData="M4,14a8,8 0,0 1,16 0z" />
+    <!-- Rays -->
+    <path
+        android:fillColor="#D4B483"
+        android:pathData="M12,2.2L12.7,5.2L11.3,5.2z" />
+    <path
+        android:fillColor="#D4B483"
+        android:pathData="M6.2,4.8L8.1,7.1L7.1,7.8L5.2,5.5z" />
+    <path
+        android:fillColor="#D4B483"
+        android:pathData="M17.8,4.8L18.8,5.5L16.9,7.8L15.9,7.1z" />
+    <!-- Sun disk (half above horizon) -->
+    <path
+        android:fillColor="#E8C48A"
+        android:pathData="M7.5,14a4.5,4.5 0,0 1,9 0z" />
+    <path
+        android:fillColor="#F4D9A8"
+        android:pathData="M9.2,14a2.8,2.8 0,0 1,5.6 0z" />
+    <!-- Horizon line -->
+    <path
+        android:fillColor="#1A5366"
+        android:pathData="M3,14.2h18v1.4H3z" />
+    <path
+        android:fillColor="#64748B"
+        android:pathData="M3,15.4h18v0.5H3z" />
+</vector>
