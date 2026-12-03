@@ -8,6 +8,7 @@ import {
   formatSolsticeLabel,
   nextWinterSolstice,
 } from '../lib/solstice'
+import { PagesQr, PAGES_URL } from './PagesQr'
 
 function useSolsticeCountdown() {
   const [now, setNow] = useState(() => new Date())
@@ -115,6 +116,18 @@ export function CalendarCountdown() {
           <p className="mt-2 text-center text-[0.65rem] font-medium tracking-[0.12em] text-slate-400">
             Pescadero, CA
           </p>
+
+          {/* Desktop: scan with a phone camera; kept below the big day count. */}
+          <a
+            href={PAGES_URL}
+            className="mt-5 hidden flex-col items-center gap-1.5 sm:flex"
+            title={PAGES_URL}
+          >
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-slate-400">
+              Open on phone
+            </p>
+            <PagesQr className="h-[5.25rem] w-[5.25rem] rounded-md shadow-[0_0_0_1px_rgba(26,83,102,0.12)]" />
+          </a>
 
           <a
             href="https://github.com/andrewrossmann/solstice-hallelujah/releases/download/v1.0.0/solstice-hallelujah-widget-debug.apk"
