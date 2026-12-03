@@ -8,14 +8,13 @@ The existing web app in the repo root stays as the full browser experience.
 
 ## Install the APK (sideload)
 
-1. Copy `app/build/outputs/apk/debug/app-debug.apk` to your phone  
-   (or download the `solstice-hallelujah-widget-debug.apk` artifact from this project if provided).
+1. Copy `dist/solstice-hallelujah-widget-release.apk` (or `app/build/outputs/apk/release/app-release.apk`) to your phone.
 2. On Android: **Settings → Security** (or **Apps**) → allow **Install unknown apps** for Files/Chrome.
 3. Open the APK and install **Solstice Hallelujah**.
 4. Long-press the home screen → **Widgets** → **Solstice Hallelujah** → place the tile.
 5. Optional: open the app once so WorkManager schedules the ~12-hour refresh (also runs after reboot).
 
-The widget also asks the system to update about every 30 minutes (`updatePeriodMillis`); Android may batch that. WorkManager refreshes about every 12 hours so the day count rolls without tapping.
+The widget also asks the system to update about every 30 minutes (`updatePeriodMillis`); Android may batch that. WorkManager refreshes about every 12 hours so the day count rolls without tapping. Resize larger to see sunrise/sunset with brand-fit sun graphics.
 
 ## Build from source
 
@@ -26,18 +25,14 @@ cd android
 # point at your SDK (once):
 echo "sdk.dir=$HOME/android-sdk" > local.properties
 
-./gradlew assembleDebug
+./gradlew assembleRelease
 ```
 
 APK path:
 
-`android/app/build/outputs/apk/debug/app-debug.apk`
+`android/app/build/outputs/apk/release/app-release.apk`
 
-Release build (unsigned by default — use your keystore for Play/distribution):
-
-```bash
-./gradlew assembleRelease
-```
+(Release is debug-keystore-signed for personal sideload.)
 
 ## Tap behavior
 

@@ -11,13 +11,15 @@ android {
         applicationId = "com.solsticehallelujah.widget"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            // Sideload-friendly: sign release with the debug keystore.
+            signingConfig = signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

@@ -1,9 +1,9 @@
 # Installable APK
 
-**File:** `solstice-hallelujah-widget-debug.apk`  
+**File:** `solstice-hallelujah-widget-release.apk`  
 **Package:** `com.solsticehallelujah.widget`  
-**Version:** 1.0.1 (versionCode 2)  
-**Build:** debug (fine for personal sideload)  
+**Version:** 1.0.3 (versionCode 4)  
+**Build:** release (debug-signed for personal sideload)  
 **Default widget size:** 2×2 cells
 
 ## Sideload on Android
@@ -13,4 +13,4 @@
 3. Long-press the home screen → **Widgets** → add **Solstice Hallelujah**.
 4. Open the app once (optional but helpful) so daily/12-hour WorkManager refresh is scheduled.
 
-Rebuild with `cd android && ./gradlew assembleDebug`.
+Rebuild with `cd android && ./gradlew assembleRelease`.
