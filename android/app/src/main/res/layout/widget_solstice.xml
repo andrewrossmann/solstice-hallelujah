@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Compact layout tuned for a default 2x2 home-screen tile. -->
+<!-- Compact denser layout tuned for a default 2x2 home-screen tile. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -13,8 +13,8 @@
         android:background="@drawable/widget_header"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingTop="4dp"
-        android:paddingBottom="4dp"
+        android:paddingTop="3dp"
+        android:paddingBottom="3dp"
         android:paddingStart="4dp"
         android:paddingEnd="4dp">
 
@@ -27,7 +27,7 @@
             android:text="@string/brand_solstice"
             android:textAllCaps="true"
             android:textColor="@color/frost"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
@@ -39,7 +39,7 @@
             android:text="@string/brand_hallelujah"
             android:textAllCaps="true"
             android:textColor="@color/ice"
-            android:textSize="8sp"
+            android:textSize="9sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -49,10 +49,10 @@
         android:layout_weight="1"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingTop="2dp"
-        android:paddingBottom="2dp"
-        android:paddingStart="4dp"
-        android:paddingEnd="4dp">
+        android:paddingTop="0dp"
+        android:paddingBottom="0dp"
+        android:paddingStart="3dp"
+        android:paddingEnd="3dp">
 
         <TextView
             android:id="@+id/days_number"
@@ -61,7 +61,7 @@
             android:includeFontPadding="false"
             android:text="18"
             android:textColor="@color/calendar_ink"
-            android:textSize="56sp"
+            android:textSize="58sp"
             android:textStyle="bold" />
 
         <TextView
@@ -69,11 +69,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:includeFontPadding="false"
-            android:letterSpacing="0.16"
+            android:letterSpacing="0.14"
             android:text="@string/days_left"
             android:textAllCaps="true"
             android:textColor="@color/muted"
-            android:textSize="9sp"
+            android:textSize="11sp"
             android:textStyle="bold" />
 
         <!-- Hidden by default on the small 2x2 size; shown when resized larger. -->
@@ -81,7 +81,7 @@
             android:id="@+id/sun_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             android:gravity="center"
             android:orientation="horizontal"
             android:visibility="gone"
@@ -95,8 +95,8 @@
                 android:orientation="vertical">
 
                 <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:contentDescription="@string/sunrise"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_sunrise" />
@@ -105,11 +105,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:includeFontPadding="false"
-                    android:letterSpacing="0.1"
+                    android:letterSpacing="0.08"
                     android:text="@string/sunrise"
                     android:textAllCaps="true"
                     android:textColor="@color/muted"
-                    android:textSize="7sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -119,7 +119,7 @@
                     android:includeFontPadding="false"
                     android:text="7:06 AM"
                     android:textColor="@color/calendar_ink"
-                    android:textSize="11sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -131,8 +131,8 @@
                 android:orientation="vertical">
 
                 <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:contentDescription="@string/sunset"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_sunset" />
@@ -141,11 +141,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:includeFontPadding="false"
-                    android:letterSpacing="0.1"
+                    android:letterSpacing="0.08"
                     android:text="@string/sunset"
                     android:textAllCaps="true"
                     android:textColor="@color/muted"
-                    android:textSize="7sp"
+                    android:textSize="10sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -155,7 +155,7 @@
                     android:includeFontPadding="false"
                     android:text="4:51 PM"
                     android:textColor="@color/calendar_ink"
-                    android:textSize="11sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
@@ -168,7 +168,7 @@
             android:layout_marginTop="1dp"
             android:text="@string/pescadero"
             android:textColor="@color/muted"
-            android:textSize="7sp"
+            android:textSize="9sp"
             android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>
