@@ -1,4 +1,5 @@
 import { CalendarCountdown } from './components/CalendarCountdown'
+import { PagesQr, PAGES_URL } from './components/PagesQr'
 import { Snow } from './components/Snow'
 
 export default function App() {
@@ -30,6 +31,19 @@ export default function App() {
 
       <div className="relative z-10 flex flex-col items-center gap-8">
         <CalendarCountdown />
+
+        {/* Desktop: scan with a phone camera; outside the calendar tile. */}
+        <a
+          href={PAGES_URL}
+          className="hidden flex-col items-center gap-2 sm:flex"
+          title={PAGES_URL}
+        >
+          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-[var(--ice)]/60">
+            Open on phone
+          </p>
+          <PagesQr className="h-[5.25rem] w-[5.25rem] rounded-md shadow-[0_8px_24px_rgba(0,0,0,0.35)]" />
+        </a>
+
         <p className="max-w-[18rem] text-center text-[0.8rem] font-medium leading-relaxed tracking-wide text-[var(--ice)]/55">
           Solstice Hallelujah — days to the solstice, plus today’s sunrise and sunset in Pescadero.
         </p>
