@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Compact layout tuned for a default 2x2 home-screen tile. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -12,31 +13,31 @@
         android:background="@drawable/widget_header"
         android:gravity="center"
         android:orientation="vertical"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp">
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
 
         <TextView
             android:id="@+id/brand_solstice"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:letterSpacing="0.12"
+            android:letterSpacing="0.1"
             android:text="@string/brand_solstice"
             android:textAllCaps="true"
             android:textColor="@color/frost"
-            android:textSize="18sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/brand_hallelujah"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:letterSpacing="0.18"
+            android:letterSpacing="0.14"
             android:text="@string/brand_hallelujah"
             android:textAllCaps="true"
             android:textColor="@color/ice"
-            android:textSize="13sp"
+            android:textSize="9sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -46,10 +47,10 @@
         android:layout_weight="1"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingTop="8dp"
-        android:paddingBottom="12dp"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp">
+        android:paddingTop="4dp"
+        android:paddingBottom="6dp"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
 
         <TextView
             android:id="@+id/days_number"
@@ -58,27 +59,29 @@
             android:includeFontPadding="false"
             android:text="18"
             android:textColor="@color/calendar_ink"
-            android:textSize="64sp"
+            android:textSize="42sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/days_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:letterSpacing="0.25"
+            android:letterSpacing="0.2"
             android:text="@string/days_left"
             android:textAllCaps="true"
             android:textColor="@color/muted"
-            android:textSize="11sp"
+            android:textSize="9sp"
             android:textStyle="bold" />
 
+        <!-- Hidden by default on the small 2x2 size; shown when resized larger. -->
         <LinearLayout
             android:id="@+id/sun_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="6dp"
             android:gravity="center"
             android:orientation="horizontal"
+            android:visibility="gone"
             android:weightSum="2">
 
             <LinearLayout
@@ -91,11 +94,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:letterSpacing="0.15"
+                    android:letterSpacing="0.12"
                     android:text="@string/sunrise"
                     android:textAllCaps="true"
                     android:textColor="@color/muted"
-                    android:textSize="9sp"
+                    android:textSize="8sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -104,7 +107,7 @@
                     android:layout_height="wrap_content"
                     android:text="7:06 AM"
                     android:textColor="@color/calendar_ink"
-                    android:textSize="14sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
 
@@ -118,11 +121,11 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:letterSpacing="0.15"
+                    android:letterSpacing="0.12"
                     android:text="@string/sunset"
                     android:textAllCaps="true"
                     android:textColor="@color/muted"
-                    android:textSize="9sp"
+                    android:textSize="8sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -131,27 +134,30 @@
                     android:layout_height="wrap_content"
                     android:text="4:51 PM"
                     android:textColor="@color/calendar_ink"
-                    android:textSize="14sp"
+                    android:textSize="11sp"
                     android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
 
         <TextView
+            android:id="@+id/location_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             android:text="@string/pescadero"
             android:textColor="@color/muted"
-            android:textSize="9sp" />
+            android:textSize="8sp"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/solstice_date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="4dp"
             android:gravity="center"
             android:textColor="@color/gold"
-            android:textSize="10sp"
-            android:textStyle="bold" />
+            android:textSize="8sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

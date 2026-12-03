@@ -3,6 +3,7 @@ package com.solsticehallelujah.widget
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
@@ -55,5 +56,9 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.sunset_time).text =
             sun.sunsetMs?.let(PescaderoSun::formatTime) ?: "—"
         findViewById<TextView>(R.id.solstice_date).text = dateFmt.format(solstice.time)
+        // In-app preview always shows the extra rows (home-screen 2x2 hides them).
+        findViewById<View>(R.id.sun_row).visibility = View.VISIBLE
+        findViewById<View>(R.id.location_label).visibility = View.VISIBLE
+        findViewById<View>(R.id.solstice_date).visibility = View.VISIBLE
     }
 }

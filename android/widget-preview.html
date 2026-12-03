@@ -20,7 +20,7 @@
         padding: 24px;
       }
       .phone {
-        width: min(360px, 92vw);
+        width: min(280px, 92vw);
         padding: 28px 18px 36px;
         border-radius: 28px;
         background: linear-gradient(180deg, #0a1620, #071018);
@@ -124,28 +124,16 @@
       <div class="phone">
         <h1>Android home-screen widget</h1>
         <p class="note">
-          Preview of the Solstice Hallelujah tile — days left updates without opening the app.
+          Default 2×2 tile — days left updates without opening the app. Resize larger for sunrise/sunset.
         </p>
-        <article class="widget" aria-label="Solstice Hallelujah widget">
-          <header class="header">
-            <p class="sol">SOLSTICE</p>
-            <p class="hal">HALLELUJAH</p>
+        <article class="widget" aria-label="Solstice Hallelujah widget" style="max-width: 156px; margin: 0 auto;">
+          <header class="header" style="padding: 8px 6px;">
+            <p class="sol" style="font-size: 0.72rem;">SOLSTICE</p>
+            <p class="hal" style="font-size: 0.55rem;">HALLELUJAH</p>
           </header>
-          <div class="body">
-            <p class="num">18</p>
-            <p class="label">Days left</p>
-            <div class="sun">
-              <div>
-                <span class="k">Sunrise</span>
-                <span class="v">7:06 AM</span>
-              </div>
-              <div>
-                <span class="k">Sunset</span>
-                <span class="v">4:51 PM</span>
-              </div>
-            </div>
-            <p class="loc">Pescadero, CA</p>
-            <p class="date">Monday, December 21, 2026</p>
+          <div class="body" style="padding: 6px 8px 10px;">
+            <p class="num" style="font-size: 2.6rem;">18</p>
+            <p class="label" style="font-size: 0.55rem;">Days left</p>
           </div>
         </article>
       </div>
