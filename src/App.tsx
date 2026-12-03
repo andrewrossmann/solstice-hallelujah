@@ -49,7 +49,7 @@ export default function App() {
             <PagesQr className="h-[5.25rem] w-[5.25rem] rounded-md shadow-[0_8px_24px_rgba(0,0,0,0.35)]" />
           </a>
           <a
-            href="https://github.com/andrewrossmann/solstice-hallelujah/releases/download/v1.0.3/solstice-hallelujah-widget-release.apk"
+            href="https://github.com/andrewrossmann/solstice-hallelujah/releases/download/v1.0.4/solstice-hallelujah-widget-release.apk"
             className="text-center text-[0.72rem] font-semibold tracking-[0.1em] text-[var(--ice)]/80 underline decoration-[rgba(168,212,230,0.35)] underline-offset-4 transition-colors hover:text-[var(--frost)]"
           >
             Install Android widget
