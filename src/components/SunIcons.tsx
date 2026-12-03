@@ -3,7 +3,7 @@ type IconProps = {
   title?: string
 }
 
-/** Brand-fit sunrise: warm disk rising over a cool horizon. */
+/** Cheerful sunrise: bright yellow/gold sun rising over a clear horizon. */
 export function SunriseIcon({ className, title = 'Sunrise' }: IconProps) {
   return (
     <svg
@@ -13,36 +13,44 @@ export function SunriseIcon({ className, title = 'Sunrise' }: IconProps) {
       aria-label={title}
     >
       <defs>
-        <radialGradient id="sunrise-glow" cx="50%" cy="70%" r="55%">
-          <stop offset="0%" stopColor="#f4d9a8" stopOpacity="0.9" />
-          <stop offset="55%" stopColor="#d4b483" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#d4b483" stopOpacity="0" />
+        <radialGradient id="sunrise-glow" cx="50%" cy="72%" r="58%">
+          <stop offset="0%" stopColor="#fff59d" stopOpacity="0.95" />
+          <stop offset="45%" stopColor="#ffd54f" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#ffc107" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="sunrise-disk" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#f7e3bc" />
-          <stop offset="100%" stopColor="#e0b57a" />
+          <stop offset="0%" stopColor="#fffde7" />
+          <stop offset="45%" stopColor="#ffd54f" />
+          <stop offset="100%" stopColor="#ffb300" />
+        </linearGradient>
+        <linearGradient id="sunrise-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#fff59d" stopOpacity="0.55" />
+          <stop offset="70%" stopColor="#ffd54f" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#ffc107" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <circle className="sun-glow" cx="24" cy="30" r="16" fill="url(#sunrise-glow)" />
-      <g className="sun-rays" stroke="#d4b483" strokeWidth="1.6" strokeLinecap="round">
-        <line x1="24" y1="6" x2="24" y2="12" />
-        <line x1="12.5" y1="11.5" x2="16.2" y2="15.2" />
-        <line x1="35.5" y1="11.5" x2="31.8" y2="15.2" />
-        <line x1="8.5" y1="22" x2="14" y2="22" />
-        <line x1="39.5" y1="22" x2="34" y2="22" />
+      <rect x="4" y="4" width="40" height="26" rx="2" fill="url(#sunrise-sky)" />
+      <circle className="sun-glow" cx="24" cy="30" r="17" fill="url(#sunrise-glow)" />
+      <g className="sun-rays" stroke="#ffb300" strokeWidth="2.2" strokeLinecap="round">
+        <line x1="24" y1="4.5" x2="24" y2="11" />
+        <line x1="11.2" y1="10" x2="15.4" y2="14.2" />
+        <line x1="36.8" y1="10" x2="32.6" y2="14.2" />
+        <line x1="6.5" y1="22" x2="13" y2="22" />
+        <line x1="41.5" y1="22" x2="35" y2="22" />
       </g>
       <path
         className="sun-disk"
-        d="M12 30a12 12 0 0 1 24 0z"
+        d="M11 30a13 13 0 0 1 26 0z"
         fill="url(#sunrise-disk)"
       />
-      <rect x="6" y="29.5" width="36" height="3.2" rx="1.2" fill="#1a5366" />
-      <rect x="6" y="32.2" width="36" height="1.4" rx="0.6" fill="#64748b" opacity="0.55" />
+      <path d="M17.5 30a6.5 6.5 0 0 1 13 0z" fill="#fffde7" opacity="0.85" />
+      <rect x="5" y="29.5" width="38" height="3.4" rx="1.2" fill="#1a5366" />
+      <rect x="5" y="32.4" width="38" height="1.4" rx="0.6" fill="#64748b" opacity="0.55" />
     </svg>
   )
 }
 
-/** Brand-fit sunset: deeper dusk disk settling behind the horizon. */
+/** Colorful beach sunset: blue/orange/red sky with a warm disk over blue water. */
 export function SunsetIcon({ className, title = 'Sunset' }: IconProps) {
   return (
     <svg
@@ -52,29 +60,38 @@ export function SunsetIcon({ className, title = 'Sunset' }: IconProps) {
       aria-label={title}
     >
       <defs>
-        <radialGradient id="sunset-glow" cx="50%" cy="70%" r="55%">
-          <stop offset="0%" stopColor="#e0b57a" stopOpacity="0.75" />
-          <stop offset="50%" stopColor="#8a6a3a" stopOpacity="0.28" />
-          <stop offset="100%" stopColor="#8a6a3a" stopOpacity="0" />
+        <linearGradient id="sunset-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#3b7dd8" />
+          <stop offset="28%" stopColor="#6b8fce" />
+          <stop offset="52%" stopColor="#ff7a45" />
+          <stop offset="78%" stopColor="#e53935" />
+          <stop offset="100%" stopColor="#c62828" />
+        </linearGradient>
+        <radialGradient id="sunset-glow" cx="50%" cy="78%" r="55%">
+          <stop offset="0%" stopColor="#ffcc80" stopOpacity="0.9" />
+          <stop offset="40%" stopColor="#ff7043" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="#3b7dd8" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="sunset-disk" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#e8c48a" />
-          <stop offset="100%" stopColor="#c49a62" />
+          <stop offset="0%" stopColor="#ffcc80" />
+          <stop offset="40%" stopColor="#ff8a50" />
+          <stop offset="100%" stopColor="#e53935" />
+        </linearGradient>
+        <linearGradient id="sunset-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#1565c0" />
+          <stop offset="100%" stopColor="#0d47a1" />
         </linearGradient>
       </defs>
+      <rect x="4" y="4" width="40" height="26" rx="2" fill="url(#sunset-sky)" />
       <circle className="sun-glow" cx="24" cy="30" r="15" fill="url(#sunset-glow)" />
-      <g className="sun-rays" stroke="#c49a62" strokeWidth="1.5" strokeLinecap="round" opacity="0.85">
-        <line x1="24" y1="8" x2="24" y2="13.5" />
-        <line x1="13.2" y1="13" x2="16.6" y2="16.4" />
-        <line x1="34.8" y1="13" x2="31.4" y2="16.4" />
-      </g>
       <path
         className="sun-disk"
-        d="M13 30a11 11 0 0 1 22 0z"
+        d="M12.5 30a11.5 11.5 0 0 1 23 0z"
         fill="url(#sunset-disk)"
       />
-      <rect x="6" y="29.5" width="36" height="3.6" rx="1.2" fill="#123d4c" />
-      <rect x="6" y="32.6" width="36" height="1.5" rx="0.6" fill="#1a5366" />
+      <path d="M18.5 30a5.5 5.5 0 0 1 11 0z" fill="#ffab91" opacity="0.9" />
+      <rect x="5" y="29.5" width="38" height="4.2" rx="1.2" fill="url(#sunset-sea)" />
+      <rect x="5" y="33.2" width="38" height="1.3" rx="0.5" fill="#0a3d8f" opacity="0.85" />
     </svg>
   )
 }

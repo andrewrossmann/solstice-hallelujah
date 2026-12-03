@@ -1,36 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Compact sunrise glyph: warm disk rising above a horizon. -->
+<!-- Cheerful sunrise: bright yellow/gold sun rising over a clear horizon. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Soft dawn wash -->
+    <!-- Warm sunny wash -->
+    <path android:pathData="M3,3h18v12H3z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="12"
+                android:startY="2"
+                android:endX="12"
+                android:endY="14">
+                <item android:offset="0" android:color="#66FFF59D" />
+                <item android:offset="0.55" android:color="#44FFD54F" />
+                <item android:offset="1" android:color="#00FFC107" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Bold cheerful rays -->
     <path
-        android:fillColor="#33D4B483"
-        android:pathData="M4,14a8,8 0,0 1,16 0z" />
-    <!-- Rays -->
+        android:fillColor="#FFC107"
+        android:pathData="M11.35,1.6h1.3v3.2h-1.3z" />
     <path
-        android:fillColor="#D4B483"
-        android:pathData="M12,2.2L12.7,5.2L11.3,5.2z" />
+        android:fillColor="#FFB300"
+        android:pathData="M4.55,4.35l0.95,-0.95l2.25,2.25l-0.95,0.95z" />
     <path
-        android:fillColor="#D4B483"
-        android:pathData="M6.2,4.8L8.1,7.1L7.1,7.8L5.2,5.5z" />
+        android:fillColor="#FFB300"
+        android:pathData="M18.5,3.4l0.95,0.95l-2.25,2.25l-0.95,-0.95z" />
     <path
-        android:fillColor="#D4B483"
-        android:pathData="M17.8,4.8L18.8,5.5L16.9,7.8L15.9,7.1z" />
-    <!-- Sun disk (half above horizon) -->
+        android:fillColor="#FFCA28"
+        android:pathData="M2.2,10.35h3.1v1.2H2.2z" />
     <path
-        android:fillColor="#E8C48A"
-        android:pathData="M7.5,14a4.5,4.5 0,0 1,9 0z" />
+        android:fillColor="#FFCA28"
+        android:pathData="M18.7,10.35h3.1v1.2h-3.1z" />
+    <!-- Bright yellow sun disk (half above horizon) -->
+    <path android:pathData="M6.2,14.2a5.8,5.8 0,0 1,11.6 0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="12"
+                android:startY="7"
+                android:endX="12"
+                android:endY="14.2">
+                <item android:offset="0" android:color="#FFFDE76A" />
+                <item android:offset="0.55" android:color="#FFFFD54F" />
+                <item android:offset="1" android:color="#FFFFB300" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Hot core highlight -->
     <path
-        android:fillColor="#F4D9A8"
-        android:pathData="M9.2,14a2.8,2.8 0,0 1,5.6 0z" />
-    <!-- Horizon line -->
+        android:fillColor="#FFFFF59D"
+        android:pathData="M9.2,14.2a2.8,2.8 0,0 1,5.6 0z" />
+    <!-- Horizon -->
     <path
         android:fillColor="#1A5366"
-        android:pathData="M3,14.2h18v1.4H3z" />
+        android:pathData="M2.5,14h19v1.5H2.5z" />
     <path
         android:fillColor="#64748B"
-        android:pathData="M3,15.4h18v0.5H3z" />
+        android:pathData="M2.5,15.3h19v0.55H2.5z" />
 </vector>

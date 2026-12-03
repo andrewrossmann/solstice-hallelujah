@@ -1,36 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Compact sunset glyph: warmer disk settling behind a dusk horizon. -->
+<!-- Beach sunset: stacked sky bands (blue → orange → red) with a warm disk. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <!-- Soft dusk wash -->
+    <!-- Upper sky (deep blue) -->
     <path
-        android:fillColor="#338A6A3A"
-        android:pathData="M4,14a8,8 0,0 1,16 0z" />
-    <!-- Soft residual rays -->
+        android:fillColor="#3B7DD8"
+        android:pathData="M2.5,2.2h19v4.2H2.5z" />
+    <!-- Mid sky (soft blue → magenta wash as solid band for small size) -->
     <path
-        android:fillColor="#C49A62"
-        android:pathData="M12,3.5L12.55,5.6L11.45,5.6z" />
+        android:fillColor="#6B8FCE"
+        android:pathData="M2.5,5.8h19v2.6H2.5z" />
+    <!-- Warm coral band -->
     <path
-        android:fillColor="#C49A62"
-        android:pathData="M6.6,5.6L8.2,7.5L7.4,8.1L5.8,6.2z" />
+        android:fillColor="#FF7A45"
+        android:pathData="M2.5,7.8h19v2.8H2.5z" />
+    <!-- Deep orange/red near horizon -->
     <path
-        android:fillColor="#C49A62"
-        android:pathData="M17.4,5.6L18.2,6.2L16.6,8.1L15.8,7.5z" />
-    <!-- Sun disk settling -->
+        android:fillColor="#E53935"
+        android:pathData="M2.5,10h19v4.2H2.5z" />
+    <!-- Soft sky arc blend (reads as glow above the sun) -->
+    <path android:pathData="M4,14a8,8 0,0 1,16 0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="radial"
+                android:centerX="12"
+                android:centerY="14"
+                android:gradientRadius="9">
+                <item android:offset="0" android:color="#AAFFCC80" />
+                <item android:offset="0.45" android:color="#66FF7043" />
+                <item android:offset="1" android:color="#003B7DD8" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Sunset sun disk (orange → red) -->
+    <path android:pathData="M6.4,14.2a5.6,5.6 0,0 1,11.2 0z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="12"
+                android:startY="7.5"
+                android:endX="12"
+                android:endY="14.2">
+                <item android:offset="0" android:color="#FFFFCC80" />
+                <item android:offset="0.4" android:color="#FFFF8A50" />
+                <item android:offset="1" android:color="#FFE53935" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Inner highlight -->
     <path
-        android:fillColor="#C49A62"
-        android:pathData="M7.5,14a4.5,4.5 0,0 1,9 0z" />
+        android:fillColor="#FFFFAB91"
+        android:pathData="M9.5,14.2a2.5,2.5 0,0 1,5 0z" />
+    <!-- Ocean/horizon strip (blue) -->
     <path
-        android:fillColor="#E0B57A"
-        android:pathData="M9.4,14a2.6,2.6 0,0 1,5.2 0z" />
-    <!-- Dusk horizon (deeper) -->
+        android:fillColor="#1565C0"
+        android:pathData="M2.5,14h19v1.7H2.5z" />
     <path
-        android:fillColor="#123D4C"
-        android:pathData="M3,14.2h18v1.6H3z" />
-    <path
-        android:fillColor="#1A5366"
-        android:pathData="M3,15.5h18v0.6H3z" />
+        android:fillColor="#0D47A1"
+        android:pathData="M2.5,15.4h19v0.7H2.5z" />
 </vector>
