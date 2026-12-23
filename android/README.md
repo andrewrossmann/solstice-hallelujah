@@ -1,6 +1,6 @@
 # Solstice Hallelujah — Android widget
 
-Home-screen widget that shows **days left until the winter solstice** (and Pescadero, CA sunrise/sunset) so you can glance at it without opening an app.
+Home-screen widget that shows **days left until the next summer or winter solstice** (and Pescadero, CA sunrise/sunset) so you can glance at it without opening an app. On a solstice day the tile reads **0**; the next calendar day it counts toward the other solstice.
 
 Default placement is a **2×2** launcher cell (≈110×110 dp / `targetCellWidth/Height=2`). Resize larger to reveal sunrise/sunset.
 

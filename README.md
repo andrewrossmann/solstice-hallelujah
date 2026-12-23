@@ -1,6 +1,6 @@
 # Solstice Hallelujah
 
-A glanceable winter-solstice countdown that looks like a phone calendar icon. Open it and see immediately how many days remain until the solstice — plus today’s sunrise and sunset times for Pescadero, California.
+A glanceable solstice countdown that looks like a phone calendar icon. Open it and see immediately how many days remain until the next summer or winter solstice — plus today’s sunrise and sunset times for Pescadero, California.
 
 ## Links
 
@@ -22,9 +22,10 @@ Then open the URL Vite prints (default `http://127.0.0.1:4731`).
 ## What it shows
 
 - A large calendar-style tile branded **Solstice Hallelujah**
-- The big number is **days left** until the next northern-hemisphere winter solstice (December 21)
+- The big number is **days left** until the next northern-hemisphere solstice: summer after winter, winter after summer
+- The footer names that upcoming solstice, using each year’s astronomical calendar date
 - Under “days left”: **sunrise** and **sunset** for Pescadero, CA (Pacific time)
-- On solstice day itself, the tile reads **0** / solstice day
+- On solstice day itself, the tile reads **0** / solstice day; the next calendar day it counts toward the other solstice
 - Soft winter night background with falling snow
 
 Sunrise and sunset are calculated locally from Pescadero’s coordinates — no weather API required.

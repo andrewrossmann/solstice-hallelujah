@@ -14,29 +14,84 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.math.tan
 
-object SolsticeMath {
-    /** Northern-hemisphere winter solstice calendar day (Dec 21). */
-    fun winterSolstice(year: Number): Calendar =
-        Calendar.getInstance().apply {
-            clear()
-            set(Calendar.YEAR, year.toInt())
-            set(Calendar.MONTH, Calendar.DECEMBER)
-            set(Calendar.DAY_OF_MONTH, 21)
-        }
+enum class SolsticeKind { SUMMER, WINTER }
 
-    fun nextWinterSolstice(from: Calendar = Calendar.getInstance()): Calendar {
-        val today = startOfDay(from)
-        val thisYear = winterSolstice(from.get(Calendar.YEAR))
-        return if (today.timeInMillis <= thisYear.timeInMillis) {
-            thisYear
-        } else {
-            winterSolstice(from.get(Calendar.YEAR) + 1)
+data class UpcomingSolstice(val date: Calendar, val kind: SolsticeKind)
+
+object SolsticeMath {
+    /** Meeus, Astronomical Algorithms, table 27.B (years 1000–3000). */
+    private val JUNE_JDE0 = doubleArrayOf(2451716.56767, 365241.62603, 0.00325, 0.00888, -0.00030)
+    private val DECEMBER_JDE0 = doubleArrayOf(2451900.05952, 365242.74049, -0.06223, -0.00823, 0.00032)
+
+    /** Meeus table 27.C: A·cos(B + C·T), A in 1e-5 day, B and C in degrees. */
+    private val PERIODIC_TERMS = arrayOf(
+        doubleArrayOf(485.0, 324.96, 1934.136),
+        doubleArrayOf(203.0, 337.23, 32964.467),
+        doubleArrayOf(199.0, 342.08, 20.186),
+        doubleArrayOf(182.0, 27.85, 445267.112),
+        doubleArrayOf(156.0, 73.14, 45036.886),
+        doubleArrayOf(136.0, 171.52, 22518.443),
+        doubleArrayOf(77.0, 222.54, 65928.934),
+        doubleArrayOf(74.0, 296.72, 3034.906),
+        doubleArrayOf(70.0, 243.58, 9037.513),
+        doubleArrayOf(58.0, 119.81, 33718.147),
+        doubleArrayOf(52.0, 297.17, 150.678),
+        doubleArrayOf(50.0, 21.02, 2281.226),
+        doubleArrayOf(45.0, 247.54, 29929.562),
+        doubleArrayOf(44.0, 325.15, 31555.956),
+        doubleArrayOf(29.0, 60.93, 443.417),
+        doubleArrayOf(18.0, 155.12, 67555.328),
+        doubleArrayOf(17.0, 288.79, 4562.452),
+        doubleArrayOf(16.0, 198.04, 62894.029),
+        doubleArrayOf(14.0, 199.76, 31436.921),
+        doubleArrayOf(12.0, 95.39, 14577.848),
+        doubleArrayOf(12.0, 287.11, 31931.756),
+        doubleArrayOf(12.0, 320.81, 34777.259),
+        doubleArrayOf(9.0, 227.73, 1222.114),
+        doubleArrayOf(8.0, 15.45, 16859.074),
+    )
+
+    fun summerSolstice(year: Int, zone: TimeZone = TimeZone.getDefault()): Calendar =
+        solsticeCalendarDay(year, SolsticeKind.SUMMER, zone)
+
+    fun winterSolstice(year: Int, zone: TimeZone = TimeZone.getDefault()): Calendar =
+        solsticeCalendarDay(year, SolsticeKind.WINTER, zone)
+
+    fun solsticeInstantMs(year: Int, kind: SolsticeKind): Long {
+        val jde0 = meanJde(year, if (kind == SolsticeKind.SUMMER) JUNE_JDE0 else DECEMBER_JDE0)
+        val t = (jde0 - 2451545.0) / 36525.0
+        val w = 35999.373 * t - 2.47
+        val dl = 1.0 + 0.0334 * cos(w * RAD) + 0.0007 * cos(2.0 * w * RAD)
+        var s = 0.0
+        for (term in PERIODIC_TERMS) {
+            s += term[0] * cos((term[1] + term[2] * t) * RAD)
         }
+        val jdeTt = jde0 + 0.00001 * s / dl
+        val jdeUt = jdeTt - deltaTSeconds(year) / 86400.0
+        return ((jdeUt + 0.5 - J1970) * DAY_MS).toLong()
+    }
+
+    /**
+     * Upcoming solstice for the local calendar day of [from].
+     * On a solstice day itself, that solstice is still current (0 days).
+     * The next calendar day, the count switches to the other solstice.
+     */
+    fun nextSolstice(from: Calendar = Calendar.getInstance()): UpcomingSolstice {
+        val today = startOfDay(from)
+        val year = today.get(Calendar.YEAR)
+        val zone = from.timeZone
+        val candidates = mutableListOf<UpcomingSolstice>()
+        for (y in (year - 1)..(year + 1)) {
+            candidates += UpcomingSolstice(summerSolstice(y, zone), SolsticeKind.SUMMER)
+            candidates += UpcomingSolstice(winterSolstice(y, zone), SolsticeKind.WINTER)
+        }
+        candidates.sortBy { it.date.timeInMillis }
+        return candidates.first { startOfDay(it.date).timeInMillis >= today.timeInMillis }
     }
 
     fun daysUntilSolstice(from: Calendar = Calendar.getInstance()): Int {
         val today = startOfDay(from)
-        val solstice = startOfDay(nextWinterSolstice(from))
+        val solstice = startOfDay(nextSolstice(from).date)
         val ms = solstice.timeInMillis - today.timeInMillis
         return ((ms + 12 * 60 * 60 * 1000L) / (24 * 60 * 60 * 1000L)).toInt()
     }
@@ -48,6 +103,66 @@ object SolsticeMath {
             set(Calendar.SECOND, 0)
             set(Calendar.MILLISECOND, 0)
         }
+
+    private const val RAD = PI / 180.0
+    private const val DAY_MS = 86_400_000.0
+    private const val J1970 = 2_440_588.0
+
+    private fun solsticeCalendarDay(year: Int, kind: SolsticeKind, zone: TimeZone): Calendar =
+        Calendar.getInstance(zone).apply {
+            timeInMillis = solsticeInstantMs(year, kind)
+            set(Calendar.HOUR_OF_DAY, 0)
+            set(Calendar.MINUTE, 0)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+
+    private fun meanJde(year: Int, coeffs: DoubleArray): Double {
+        val y = (year - 2000) / 1000.0
+        return coeffs[0] + y * (coeffs[1] + y * (coeffs[2] + y * (coeffs[3] + y * coeffs[4])))
+    }
+
+    /** ΔT = TT − UT in seconds (same Espenak & Meeus fits as SunCalc). */
+    private fun deltaTSeconds(year: Int): Double {
+        val y = year.toDouble()
+        val t: Double
+        when {
+            y < 1920 -> {
+                t = y - 1900
+                return -2.79 + t * (1.494119 + t * (-0.0598939 + t * (0.0061966 - t * 0.000197)))
+            }
+            y < 1941 -> {
+                t = y - 1920
+                return 21.2 + t * (0.84493 + t * (-0.0761 + t * 0.0020936))
+            }
+            y < 1961 -> {
+                t = y - 1950
+                return 29.07 + t * (0.407 + t * (-1.0 / 233 + t / 2547))
+            }
+            y < 1986 -> {
+                t = y - 1975
+                return 45.45 + t * (1.067 + t * (-1.0 / 260 - t / 718))
+            }
+            y < 2005 -> {
+                t = y - 2000
+                return 63.86 + t * (
+                    0.3345 + t * (
+                        -0.060374 + t * (
+                            0.0017275 + t * (0.000651814 + t * 0.00002373599)
+                        )
+                    )
+                )
+            }
+            y < 2050 -> {
+                t = y - 2000
+                return 62.92 + t * (0.32217 + t * 0.005589)
+            }
+            else -> {
+                t = (y - 1820) / 100
+                return -20 + 32 * t * t - 0.5628 * (2150 - y)
+            }
+        }
+    }
 }
 
 /**

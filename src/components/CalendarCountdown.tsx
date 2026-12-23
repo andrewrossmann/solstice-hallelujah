@@ -6,7 +6,8 @@ import {
 import {
   daysUntilSolstice,
   formatSolsticeLabel,
-  nextWinterSolstice,
+  nextSolstice,
+  solsticeDisplayName,
 } from '../lib/solstice'
 import { SunriseIcon, SunsetIcon } from './SunIcons'
 
@@ -32,17 +33,20 @@ function useSolsticeCountdown() {
   }, [])
 
   const days = daysUntilSolstice(now)
-  const solstice = nextWinterSolstice(now)
+  const upcoming = nextSolstice(now)
   const sun = sunTimesForPescadero(now)
-  return { days, solstice, sun, now }
+  return { days, solstice: upcoming.date, kind: upcoming.kind, sun, now }
 }
 
 export function CalendarCountdown() {
-  const { days, solstice, sun } = useSolsticeCountdown()
+  const { days, solstice, kind, sun } = useSolsticeCountdown()
   const isToday = days === 0
   const label = isToday ? 'TODAY' : days === 1 ? 'DAY' : 'DAYS'
+  const seasonName = solsticeDisplayName(kind)
+  const seasonTitle = kind === 'summer' ? 'Summer' : 'Winter'
   const sunriseLabel = sun.sunrise ? formatPescaderoTime(sun.sunrise) : '—'
   const sunsetLabel = sun.sunset ? formatPescaderoTime(sun.sunset) : '—'
+  const todayMessage = kind === 'summer' ? 'The longest day is here' : 'The longest night is here'
 
   return (
     <div className="calendar-float relative w-[min(88vw,22rem)] select-none">
@@ -61,8 +65,8 @@ export function CalendarCountdown() {
         aria-live="polite"
         aria-label={
           isToday
-            ? `Winter solstice is today. Sunrise ${sunriseLabel}, sunset ${sunsetLabel} in Pescadero.`
-            : `${days} ${label.toLowerCase()} left until the winter solstice. Sunrise ${sunriseLabel}, sunset ${sunsetLabel} in Pescadero.`
+            ? `${seasonTitle} solstice is today. Sunrise ${sunriseLabel}, sunset ${sunsetLabel} in Pescadero.`
+            : `${days} ${label.toLowerCase()} left until the ${seasonName}. Sunrise ${sunriseLabel}, sunset ${sunsetLabel} in Pescadero.`
         }
       >
         <header
@@ -128,7 +132,7 @@ export function CalendarCountdown() {
             aria-hidden
           />
           <p className="text-center text-[0.8rem] font-semibold tracking-[0.08em] text-[#8a6a3a]">
-            {isToday ? 'The longest night is here' : 'Until winter solstice'}
+            {isToday ? todayMessage : `Until ${seasonName}`}
           </p>
           <p className="mt-2 text-center text-[0.75rem] font-medium text-slate-500">
             {formatSolsticeLabel(solstice)}

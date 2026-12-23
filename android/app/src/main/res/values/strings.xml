@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Solstice Hallelujah</string>
     <string name="widget_name">Solstice Hallelujah</string>
-    <string name="widget_description">Days left until the winter solstice, with Pescadero sunrise and sunset.</string>
+    <string name="widget_description">Days left until the next summer or winter solstice, with Pescadero sunrise and sunset.</string>
     <string name="brand_solstice">Solstice</string>
     <string name="brand_hallelujah">Hallelujah</string>
     <string name="days_left">Days left</string>
