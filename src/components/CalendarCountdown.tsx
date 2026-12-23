@@ -76,7 +76,7 @@ export function CalendarCountdown() {
           }}
         >
           <p className="font-display text-[1.55rem] leading-none tracking-[0.12em] text-[var(--frost)] sm:text-[1.7rem] sm:tracking-[0.14em]">
-            SOLSTICE
+            {seasonName.toUpperCase()}
           </p>
           <p className="font-display mt-1 text-[1.15rem] leading-none tracking-[0.2em] text-[var(--ice)] sm:text-[1.25rem]">
             HALLELUJAH

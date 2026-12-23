@@ -4,6 +4,8 @@
     <string name="widget_name">Solstice Hallelujah</string>
     <string name="widget_description">Days left until the next summer or winter solstice, with Pescadero sunrise and sunset.</string>
     <string name="brand_solstice">Solstice</string>
+    <string name="brand_summer_solstice">Summer Solstice</string>
+    <string name="brand_winter_solstice">Winter Solstice</string>
     <string name="brand_hallelujah">Hallelujah</string>
     <string name="days_left">Days left</string>
     <string name="day_left">Day left</string>

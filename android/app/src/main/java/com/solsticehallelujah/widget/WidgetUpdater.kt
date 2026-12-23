@@ -35,9 +35,17 @@ object WidgetUpdater {
     }
 
     fun buildViews(context: Context, options: Bundle? = null): RemoteViews {
+        val upcoming = SolsticeMath.nextSolstice()
         val days = SolsticeMath.daysUntilSolstice()
         val sun = PescaderoSun.timesFor()
 
+        val brandTitle = context.getString(
+            if (upcoming.kind == SolsticeKind.SUMMER) {
+                R.string.brand_summer_solstice
+            } else {
+                R.string.brand_winter_solstice
+            },
+        )
         val daysLabel = when {
             days == 0 -> context.getString(R.string.solstice_day)
             days == 1 -> context.getString(R.string.day_left)
@@ -48,6 +56,7 @@ object WidgetUpdater {
         val sunset = sun.sunsetMs?.let(PescaderoSun::formatTime) ?: "—"
 
         val views = RemoteViews(context.packageName, R.layout.widget_solstice)
+        views.setTextViewText(R.id.brand_solstice, brandTitle)
         views.setTextViewText(R.id.days_number, days.toString())
         views.setTextViewText(R.id.days_label, daysLabel)
         views.setTextViewText(R.id.sunrise_time, sunrise)

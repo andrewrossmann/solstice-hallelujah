@@ -38,9 +38,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun bindCountdown() {
+        val upcoming = SolsticeMath.nextSolstice()
         val days = SolsticeMath.daysUntilSolstice()
         val sun = PescaderoSun.timesFor()
 
+        findViewById<TextView>(R.id.brand_solstice).text = getString(
+            if (upcoming.kind == SolsticeKind.SUMMER) {
+                R.string.brand_summer_solstice
+            } else {
+                R.string.brand_winter_solstice
+            },
+        )
         findViewById<TextView>(R.id.days_number).text = days.toString()
         findViewById<TextView>(R.id.days_label).text = when {
             days == 0 -> getString(R.string.solstice_day)
