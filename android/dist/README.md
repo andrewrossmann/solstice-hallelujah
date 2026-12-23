@@ -2,7 +2,7 @@
 
 **File:** `solstice-hallelujah-widget-release.apk`  
 **Package:** `com.solsticehallelujah.widget`  
-**Version:** 1.0.7 (versionCode 8)  
+**Version:** 1.0.8 (versionCode 9)  
 **Build:** release (debug-signed for personal sideload)  
 **Default widget size:** 2×2 cells
 
