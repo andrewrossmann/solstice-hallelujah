@@ -33,7 +33,7 @@ export default function App() {
         <CalendarCountdown />
 
         <p className="max-w-[18rem] text-center text-[0.8rem] font-medium leading-relaxed tracking-wide text-[var(--ice)]/55">
-          Solstice Hallelujah — days to the solstice, plus today’s sunrise and sunset in Pescadero.
+          Solstice Hallelujah — days to the next summer or winter solstice, plus today’s sunrise and sunset in Pescadero.
         </p>
 
         {/* Bottom of page: phone QR + Android install, outside the calendar card. */}
